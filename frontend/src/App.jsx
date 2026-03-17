@@ -1,5 +1,12 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import "./App.css"
+import Home from "./pages/Home";
+import Login from "./pages/Login";
+import Register from "./pages/Register";
+import Layout from "./components/Layout";
+
 
 function App() {
   const [users, setUsers] = useState([]);
@@ -10,12 +17,17 @@ function App() {
   }, []);
 
   return (
-    <div>
-      <h1>Users</h1>
-      {users.map((u, i) => (
-        <p key={i}>{u.name}</p>
-      ))}
-    </div>
+ <BrowserRouter>
+      <Routes>
+        {/* All routes use Layout */}
+        <Route path="/" element={<Layout />}>
+          <Route index element={<Home />} />
+          <Route path="login" element={<Login />} />
+          <Route path="register" element={<Register />} />
+          {/* Add more pages here */}
+        </Route>
+      </Routes>
+    </BrowserRouter>
   );
 }
 
