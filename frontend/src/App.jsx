@@ -6,15 +6,12 @@ import Home from "./pages/Home";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Layout from "./components/Layout";
+import Account from "./pages/Account";
 
 
 function App() {
   const [users, setUsers] = useState([]);
 
-  useEffect(() => {
-    axios.get("http://ecommerce-backend.test/api/users")
-      .then(res => setUsers(res.data));
-  }, []);
 
   return (
  <BrowserRouter>
@@ -24,6 +21,7 @@ function App() {
           <Route index element={<Home />} />
           <Route path="login" element={<Login />} />
           <Route path="register" element={<Register />} />
+          <Route path="account" element={<Account />} />
           {/* Add more pages here */}
         </Route>
       </Routes>
